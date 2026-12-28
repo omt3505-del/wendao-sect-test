@@ -133,7 +133,7 @@ img, svg { display: block; max-width: 100%; }
 .verse-strip__group span { padding: 0 32px; font: 13px/1 var(--serif); letter-spacing: .18em; white-space: nowrap; }
 .verse-strip__group i { color: var(--red); font-style: normal; font-size: 11px; }
 
-/* ───────────── 首页 · 八宗风物 ───────────── */
+/* ───────────── 首页 · 九宗风物 ───────────── */
 .paper-section { position: relative; padding: 118px 0 125px; overflow: hidden; background-color: var(--paper); background-image: radial-gradient(circle at 12% 15%, rgba(180,72,52,.055), transparent 24%), radial-gradient(circle at 88% 75%, rgba(30,91,83,.07), transparent 27%), linear-gradient(115deg, rgba(255,255,255,.22), transparent 45%); }
 .paper-section::before { content: ""; position: absolute; inset: 0; opacity: .24; pointer-events: none; background-image: radial-gradient(rgba(72,62,43,.28) .55px, transparent .7px); background-size: 6px 6px; mix-blend-mode: multiply; }
 .paper-section > .container { position: relative; z-index: 1; }
@@ -141,7 +141,7 @@ img, svg { display: block; max-width: 100%; }
 .section-heading h2, .method h2, .closing h2 { margin: 0; font: 700 clamp(42px, 5vw, 68px)/1.19 var(--serif); letter-spacing: -.035em; }
 .section-heading h2 em { color: var(--red); font-style: normal; }
 .section-heading__note { max-width: 420px; margin: 0 0 8px; color: var(--muted); font: 15px/1.9 var(--serif); text-align: right; }
-.atlas-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.atlas-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .atlas-card { position: relative; display: flex; flex-direction: column; min-height: 310px; padding: 26px 25px 24px; overflow: hidden; color: var(--ink); text-align: left; background: linear-gradient(145deg, rgba(255,252,244,.92), rgba(235,246,239,.69)); border: 1px solid rgba(36,88,86,.15); border-radius: 4px; cursor: pointer; box-shadow: 0 4px 0 rgba(31,68,62,.04), inset 0 1px rgba(255,255,255,.62); transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
 .atlas-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--accent); transform: scaleX(.28); transform-origin: left; transition: transform .35s ease; }
 .atlas-card::after { content: attr(data-glyph); position: absolute; right: -5px; bottom: -38px; color: var(--accent); font: 700 148px/1 var(--serif); opacity: .055; transform: rotate(-6deg); pointer-events: none; }
@@ -411,7 +411,7 @@ kbd { display: inline-grid; place-items: center; min-width: 21px; height: 21px; 
   .hero__meta li { min-width: 105px; padding: 0 18px; }
   .sect-node { width: 78px; }
   .sect-node__seal { width: 62px; height: 62px; font-size: 30px; }
-  .atlas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .atlas-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .atlas-card { min-height: 285px; }
   .result-title { font-size: clamp(58px, 7vw, 82px); }
 }
@@ -427,6 +427,8 @@ kbd { display: inline-grid; place-items: center; min-width: 21px; height: 21px; 
   .hero__figure { margin-top: 24px; }
   .compass { width: min(88vw, 490px); }
   .hero__mountains { height: 220px; }
+  .atlas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .atlas-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 9px); }
   .section-heading--split { align-items: flex-start; flex-direction: column; gap: 22px; }
   .section-heading__note { text-align: left; }
   .method__grid { grid-template-columns: 1fr; }
@@ -487,6 +489,7 @@ kbd { display: inline-grid; place-items: center; min-width: 21px; height: 21px; 
   .mobile-break { display: block; }
   .section-heading__note { margin: 0; font-size: 14px; line-height: 1.8; }
   .atlas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+  .atlas-card:last-child:nth-child(odd) { width: calc(50% - 5.5px); }
   .atlas-card { min-height: 245px; padding: 18px 15px 16px; }
   .atlas-card__top { margin-bottom: 16px; }
   .atlas-card__seal { width: 48px; height: 48px; font-size: 25px; }

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { TYPES, QUESTIONS, CHAPTERS, optionWeights } from '../data.js';
 import {
   QUESTION_COUNT,
-  MAX_PER_TYPE,
+  MAX_SCORES,
   createEmptyAnswers,
   normalizeAnswers,
   completedCount,
@@ -14,10 +14,10 @@ import {
   decodeAnswers,
 } from '../scoring.js';
 
-test('八宗设定完整且标识唯一', () => {
-  assert.equal(TYPES.length, 8);
-  assert.equal(new Set(TYPES.map((type) => type.id)).size, 8);
-  assert.deepEqual(TYPES.map((type) => type.name), ['青云门', '蜀山派', '峨眉派', '合欢宗', '少林寺', '药王谷', '唐门', '鬼王宗']);
+test('九宗设定完整且标识唯一', () => {
+  assert.equal(TYPES.length, 9);
+  assert.equal(new Set(TYPES.map((type) => type.id)).size, 9);
+  assert.deepEqual(TYPES.map((type) => type.name), ['青云门', '蜀山派', '峨眉派', '合欢宗', '少林寺', '御兽宗', '药王谷', '唐门', '鬼王宗']);
   for (const type of TYPES) {
     for (const field of ['name', 'glyph', 'school', 'title', 'motto', 'essence', 'talent', 'shadow', 'practice', 'quote']) {
       assert.ok(typeof type[field] === 'string' && type[field].length > 0, `${type.id}.${field}`);
@@ -38,7 +38,7 @@ test('二十四问、四卷、每问四个不同主倾向', () => {
   });
 });
 
-test('八宗作为主修与辅修的可命中次数完全相等', () => {
+test('九宗的出现次数为十至十二次，主辅机会相等并各自归一化', () => {
   const primary = Object.fromEntries(TYPES.map((type) => [type.id, 0]));
   const secondary = { ...primary };
   for (let question = 0; question < QUESTION_COUNT; question += 1) {
@@ -50,9 +50,11 @@ test('八宗作为主修与辅修的可命中次数完全相等', () => {
     }
   }
   for (const type of TYPES) {
-    assert.equal(primary[type.id], 12);
-    assert.equal(secondary[type.id], 12);
+    assert.ok(primary[type.id] >= 10 && primary[type.id] <= 12);
+    assert.equal(secondary[type.id], primary[type.id]);
+    assert.equal(MAX_SCORES[type.id], primary[type.id] * 4);
   }
+  assert.deepEqual(primary, { qingyun: 10, shushan: 11, emei: 10, hehuan: 10, shaolin: 11, yushou: 12, yaowang: 11, tangmen: 11, guiwang: 10 });
 });
 
 test('空答卷与不完整答卷可被识别', () => {
@@ -74,14 +76,14 @@ test('每次选择固定贡献 4 分，整卷合计 96 分', () => {
     assert.equal(Object.values(result.raw).reduce((sum, value) => sum + value, 0), 96);
     assert.equal(result.items.reduce((sum, item) => sum + item.percent, 0), 100);
     for (const item of result.items) {
-      assert.ok(item.raw >= 0 && item.raw <= MAX_PER_TYPE);
+      assert.ok(item.raw >= 0 && item.raw <= item.maxPossible);
       assert.ok(Number.isFinite(item.normalized));
       assert.ok(item.percent >= 0);
     }
   }
 });
 
-test('八宗均可成为本命，且目标宗门的原始分达到 36 分时稳定居首', () => {
+test('九宗均可成为本命，且归一化后目标宗门的倾向最高', () => {
   for (const target of TYPES) {
     const answers = QUESTIONS.map((question) => {
       const preferred = question.options.findIndex((option) => option.type === target.id);
@@ -89,17 +91,18 @@ test('八宗均可成为本命，且目标宗门的原始分达到 36 分时稳�
     });
     const result = scoreAnswers(answers);
     assert.equal(result.top.id, target.id);
-    assert.equal(result.top.raw, 36);
+    assert.ok(result.top.normalized >= 0.75);
+    assert.equal(result.top.normalized, Math.max(...result.items.map((item) => item.normalized)));
     assert.equal(result.answered, 24);
     assert.equal(result.tiedTop, false);
   }
 });
 
-test('排序依次比较原始分、主修命中数与固定顺序', () => {
+test('排序依次比较归一化分、原始分、主修命中数与固定顺序', () => {
   const result = scoreAnswers(Array(24).fill(0));
-  const sorted = [...result.items].sort((a, b) => b.raw - a.raw || b.primaryHits - a.primaryHits || a.index - b.index);
+  const sorted = [...result.items].sort((a, b) => b.normalized - a.normalized || b.raw - a.raw || b.primaryHits - a.primaryHits || a.index - b.index);
   assert.deepEqual(result.ranking.map((item) => item.id), sorted.map((item) => item.id));
-  assert.equal(result.top.raw >= result.second.raw, true);
+  assert.equal(result.top.normalized >= result.second.normalized, true);
 });
 
 test('分享码可无损还原所有选择，并拒绝非法输入', () => {

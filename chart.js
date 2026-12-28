@@ -1,12 +1,12 @@
-/** 纯 SVG 的八轴道心图：数值以每宗理论满分为 100%，不把倾向画成命运。 */
+/** 纯 SVG 的多轴道心图：各宗先按自己的理论满分归一化，再以最高倾向为满格看形状。 */
 export function radarSvg(items, topId) {
   const size = 360;
   const center = 180;
   const radius = 102;
-  const maxRaw = Math.max(...items.map((item) => item.raw), 1);
-  const relative = (item) => Math.max(0.04, Math.min(1, item.raw / maxRaw));
+  const maxNormalized = Math.max(...items.map((item) => item.normalized), Number.EPSILON);
+  const relative = (item) => Math.max(0.04, Math.min(1, item.normalized / maxNormalized));
   const point = (index, scale = 1) => {
-    const angle = (-90 + index * 45) * Math.PI / 180;
+    const angle = (-90 + index * 360 / items.length) * Math.PI / 180;
     return [center + Math.cos(angle) * radius * scale, center + Math.sin(angle) * radius * scale];
   };
   const polygon = (scale) => items.map((_, index) => point(index, scale).map((n) => n.toFixed(1)).join(',')).join(' ');
@@ -30,7 +30,7 @@ export function radarSvg(items, topId) {
     const anchor = x < 140 ? 'end' : x > 220 ? 'start' : 'middle';
     return `<text class="radar__label${item.id === topId ? ' radar__label--top' : ''}" x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="${anchor}">${item.short}</text>`;
   }).join('');
-  return `<svg class="radar" viewBox="0 0 ${size} ${size}" role="img" aria-label="八宗道心倾向雷达图">
+  return `<svg class="radar" viewBox="0 0 ${size} ${size}" role="img" aria-label="九宗道心倾向雷达图">
     <circle class="radar__halo" cx="${center}" cy="${center}" r="${radius + 27}" />
     ${rings}${axes}
     <polygon class="radar__shape" points="${dataPoints}" />

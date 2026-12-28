@@ -249,7 +249,7 @@ export function createPosterBlob(result) {
 
       ctx.fillStyle = '#17403D';
       ctx.font = 'bold 26px "Songti SC", "STSong", serif';
-      spacedText(ctx, '八 宗 道 心 图 谱', 540, 825, 2);
+      spacedText(ctx, '九 宗 道 心 图 谱', 540, 825, 2);
       ctx.strokeStyle = 'rgba(23,64,61,.16)';
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -257,8 +257,12 @@ export function createPosterBlob(result) {
       ctx.lineTo(944, 850);
       ctx.stroke();
 
+      const denseRows = result.ranking.length > 8;
+      const rowStep = denseRows ? 44 : 49;
+      const firstRowY = denseRows ? 890 : 897;
+      const barHeight = denseRows ? 10 : 12;
       result.ranking.forEach((item, index) => {
-        const y = 897 + index * 49;
+        const y = firstRowY + index * rowStep;
         const isTop = item.id === top.id;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
@@ -275,11 +279,11 @@ export function createPosterBlob(result) {
         const barX = 264;
         const barW = 514;
         ctx.fillStyle = 'rgba(23,64,61,.1)';
-        roundRect(ctx, barX, y - 6, barW, 12, 6);
+        roundRect(ctx, barX, y - barHeight / 2, barW, barHeight, barHeight / 2);
         ctx.fill();
-        const fillW = Math.max(12, barW * (item.raw / Math.max(top.raw, 1)));
+        const fillW = Math.max(12, barW * (item.normalized / Math.max(top.normalized, Number.EPSILON)));
         ctx.fillStyle = item.color;
-        roundRect(ctx, barX, y - 6, fillW, 12, 6);
+        roundRect(ctx, barX, y - barHeight / 2, fillW, barHeight, barHeight / 2);
         ctx.fill();
 
         ctx.textAlign = 'right';

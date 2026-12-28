@@ -1,7 +1,18 @@
 import { QUESTIONS, TYPES, optionWeights } from './data.js';
 
 export const QUESTION_COUNT = QUESTIONS.length;
-export const MAX_PER_TYPE = 48;
+/** 各宗在全部选项中的理论最高原始分：命中主修记 3 分，命中辅修记 1 分。 */
+export const MAX_SCORES = (() => {
+  const totals = Object.fromEntries(TYPES.map((type) => [type.id, 0]));
+  QUESTIONS.forEach((question, questionIndex) => {
+    question.options.forEach((_, optionIndex) => {
+      const weight = optionWeights(questionIndex, optionIndex);
+      totals[weight.primary] += 3;
+      totals[weight.secondary] += 1;
+    });
+  });
+  return totals;
+})();
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 const VALID_CODE = /^[A-Za-z0-9_-]{8}$/;
 
@@ -42,7 +53,8 @@ function largestRemainderPercentages(values) {
 }
 
 /**
- * 计分采用归一化后折算为合计 100 的整数占比；排序依次比较原始分、主修命中数、固定顺序。
+ * 九宗在 24 题里的可命中次数为 10–12 次，并不完全相同。先按各宗自己的理论满分归一化，
+ * 再折算为合计 100 的整数占比；排序依次比较归一化分、原始分、主修命中数、固定顺序。
  * 结果只描述这 24 次选择里的相对倾向，不是概率、天赋鉴定或现实心理测量。
  */
 export function scoreAnswers(input) {
@@ -60,30 +72,32 @@ export function scoreAnswers(input) {
     secondaryHits[weight.secondary] += 1;
   });
 
-  const normalized = Object.fromEntries(TYPES.map((type) => [type.id, raw[type.id] / MAX_PER_TYPE]));
+  const normalized = Object.fromEntries(TYPES.map((type) => [type.id, raw[type.id] / MAX_SCORES[type.id]]));
   const percentList = largestRemainderPercentages(TYPES.map((type) => normalized[type.id]));
   const items = TYPES.map((type, index) => ({
     ...type,
     index,
     raw: raw[type.id],
+    maxPossible: MAX_SCORES[type.id],
     primaryHits: primaryHits[type.id],
     secondaryHits: secondaryHits[type.id],
     normalized: normalized[type.id],
     percent: percentList[index],
   }));
   const ranking = [...items].sort((a, b) => (
-    b.raw - a.raw || b.primaryHits - a.primaryHits || a.index - b.index
+    b.normalized - a.normalized || b.raw - a.raw || b.primaryHits - a.primaryHits || a.index - b.index
   ));
 
   return {
     answers,
     raw,
     normalized,
+    maxScores: { ...MAX_SCORES },
     items,
     ranking,
     top: ranking[0],
     second: ranking[1],
-    tiedTop: ranking[0].raw === ranking[1].raw,
+    tiedTop: ranking[0].raw * ranking[1].maxPossible === ranking[1].raw * ranking[0].maxPossible,
     answered: completedCount(answers),
   };
 }

@@ -117,7 +117,7 @@ function showToast(message) {
 
 function buildHome() {
   el.heroOrbit.innerHTML = TYPES.map((type, index) => {
-    const angle = (-90 + index * 45) * Math.PI / 180;
+    const angle = (-90 + index * 360 / TYPES.length) * Math.PI / 180;
     const x = 50 + Math.cos(angle) * 42.2;
     const y = 50 + Math.sin(angle) * 42.2;
     return `<button class="sect-node" type="button" data-preview="${type.id}" style="--x:${x.toFixed(1)}%;--y:${y.toFixed(1)}%;--accent:${type.color};--soft:${type.soft}" aria-label="查看${type.name}的门风"><span class="sect-node__seal" aria-hidden="true">${type.glyph}</span><span class="sect-node__name">${type.name}</span></button>`;
@@ -129,7 +129,7 @@ function buildHome() {
     <span class="atlas-card__more">翻开这页小传 <span aria-hidden="true">→</span></span>
   </button>`).join('');
 
-  const verses = ['山门不问出身，只问本心', '青云门 · 能力越大，越要记得为何拔剑', '蜀山派 · 剑在手中，路在脚下', '峨眉派 · 剑下犹留一寸春', '合欢宗 · 偏要在有情处成仙', '少林寺 · 不让七情六欲替我拿主意', '药王谷 · 最难修的是分寸', '唐门 · 不赌运气，只留后手', '鬼王宗 · 命运从不求人施舍'];
+  const verses = ['山门不问出身，只问本心', '青云门 · 能力越大，越要记得为何拔剑', '蜀山派 · 剑在手中，路在脚下', '峨眉派 · 剑下犹留一寸春', '合欢宗 · 偏要在有情处成仙', '少林寺 · 不让七情六欲替我拿主意', '御兽宗 · 不驯服风与兽，只与它们并肩', '药王谷 · 最难修的是分寸', '唐门 · 不赌运气，只留后手', '鬼王宗 · 命运从不求人施舍'];
   const group = verses.map((verse) => `<span>${verse}</span><i>✦</i>`).join('');
   el.verseTrack.innerHTML = `<div class="verse-strip__group">${group}</div><div class="verse-strip__group" aria-hidden="true">${group}</div>`;
 
@@ -328,9 +328,9 @@ function renderResult(result, isShared) {
   const second = result.second;
   switchView('result');
   document.title = `你的本命宗门：${top.name}｜问心入道`;
-  const maxRaw = Math.max(top.raw, 1);
+  const topNormalized = Math.max(top.normalized, Number.EPSILON);
   const sharedBanner = isShared ? `<div class="shared-banner"><p><strong>友人递来一枚命盘</strong>这是 TA 问出的本命宗门。你的道心又归哪一宗？</p><button class="button button--outline-light" type="button" data-own-start>测测我的道心 <span aria-hidden="true">→</span></button></div>` : '';
-  const spectrumRows = result.ranking.map((item) => `<li class="spectrum-row${item.id === top.id ? ' is-top' : ''}" style="--accent:${item.color};--soft:${item.soft};--bar-width:${(item.raw / maxRaw * 100).toFixed(1)}%">
+  const spectrumRows = result.ranking.map((item) => `<li class="spectrum-row${item.id === top.id ? ' is-top' : ''}" style="--accent:${item.color};--soft:${item.soft};--bar-width:${(item.normalized / topNormalized * 100).toFixed(1)}%">
       <span class="spectrum-row__seal" aria-hidden="true">${item.glyph}</span>
       <span class="spectrum-row__name"><strong>${item.name}</strong><small>${item.title}</small></span>
       <span class="spectrum-row__track" aria-hidden="true"><span class="spectrum-row__fill"></span></span>
@@ -350,10 +350,10 @@ function renderResult(result, isShared) {
             <p class="result-motto">${top.motto}</p>
             <ul class="result-tags" aria-label="道心关键词">${top.keywords.map((keyword) => `<li>${keyword}</li>`).join('')}</ul>
           </section>
-          <section class="result-chart-panel" aria-label="八宗道心图谱">
-            <div class="result-chart-panel__head"><strong>八宗道心图谱</strong><span>24 / 24 COMPLETE</span></div>
+          <section class="result-chart-panel" aria-label="九宗道心图谱">
+            <div class="result-chart-panel__head"><strong>九宗道心图谱</strong><span>24 / 24 COMPLETE</span></div>
             ${radarSvg(result.items, top.id)}
-            <p class="result-chart-panel__foot"><span>外圈为本命倾向的相对强弱</span><span>八宗合计 100%</span></p>
+            <p class="result-chart-panel__foot"><span>外圈为本命倾向的相对强弱</span><span>九宗合计 100%</span></p>
           </section>
         </div>
         <p class="result-down"><span aria-hidden="true">↓</span> 往下读你的道心长卷</p>
@@ -384,7 +384,7 @@ function renderResult(result, isShared) {
         </div>
 
         <section class="spectrum" aria-labelledby="spectrum-title">
-          <div class="spectrum-head"><div><p class="eyebrow"><span></span>八宗灵谱 · YOUR SPECTRUM</p><h2 id="spectrum-title">你的道心，<br class="mobile-break">并非只有一面。</h2></div><p>占比表示这 24 次选择里的相对倾向，八宗合计 100%；它不是能力排名，更不是命运预言。</p></div>
+          <div class="spectrum-head"><div><p class="eyebrow"><span></span>九宗灵谱 · YOUR SPECTRUM</p><h2 id="spectrum-title">你的道心，<br class="mobile-break">并非只有一面。</h2></div><p>占比表示这 24 次选择里的相对倾向，九宗合计 100%；它不是能力排名，更不是命运预言。</p></div>
           <ol class="spectrum-list">${spectrumRows}</ol>
         </section>
 

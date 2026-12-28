@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "问心入道：用 24 道情景题，测出青云门、合欢宗、峨眉派、蜀山派等哪一个更像你的本命宗门。",
+  "description": "问心入道：用 24 道情景题，测出青云门、合欢宗、御兽宗、峨眉派等九宗哪一个更像你的本命宗门。",
   "scripts": {
     "start": "python3 -m http.server 4173 --bind 127.0.0.1",
     "check": "node --check data.js && node --check scoring.js && node --check chart.js && node --check poster.js && node --check app.js && node --check tests/scoring.test.mjs",
