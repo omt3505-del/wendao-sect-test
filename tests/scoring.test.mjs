@@ -76,6 +76,22 @@ test('空答卷与不完整答卷可被识别', () => {
   assert.equal(firstUnanswered(partial), 2);
 });
 
+test('关键两难保留真实代价和不同立场，不设置全员唯一正确答案', () => {
+  const antidote = QUESTIONS[8];
+  assert.match(antidote.prompt, /没有时间另找解药，只能把药给一个人/);
+  assert.equal(antidote.options.length, 4);
+  assert.ok(antidote.options.some((option) => option.type === 'shaolin' && option.text.includes('最重')));
+  assert.ok(antidote.options.some((option) => option.type === 'yaowang' && option.text.includes('最有机会活下来')));
+  assert.ok(antidote.options.some((option) => option.type === 'guiwang' && option.text.includes('最有本事')));
+  assert.ok(antidote.options.every((option) => !/再想办法多救|别的解药|都能救/.test(option.text)));
+
+  const border = QUESTIONS[9];
+  assert.equal(border.options.filter((option) => option.text.startsWith('愿意去')).length, 2);
+  assert.equal(border.options.filter((option) => option.text.startsWith('不愿意')).length, 2);
+  assert.ok(border.options.some((option) => option.text.includes('耽误自己的修行')));
+  assert.ok(border.options.some((option) => option.text.includes('舍不得喜欢的人')));
+});
+
 test('每次选择固定贡献 4 分，整卷合计 96 分', () => {
   for (let seed = 1; seed <= 50; seed += 1) {
     const answers = Array.from({ length: 24 }, (_, index) => (index * 7 + seed * 3) % 4);
