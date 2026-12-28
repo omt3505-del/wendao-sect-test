@@ -23,6 +23,11 @@ const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'
 const esc = (value) => String(value).replace(/[&<>"']/g, (char) => HTML_ESCAPES[char]);
 const pad2 = (value) => String(value).padStart(2, '0');
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const optionClauses = (text) => {
+  const split = text.indexOf('，');
+  if (split === -1) return text;
+  return `<span class="option__clause">${text.slice(0, split + 1)}</span><span class="option__clause">${text.slice(split + 1)}</span>`;
+};
 
 const el = {
   views: [...document.querySelectorAll('.view')],
@@ -251,7 +256,7 @@ function renderQuestion(animate = true) {
   el.questionChapterNote.textContent = chapter.note;
   el.quizTitle.textContent = question.prompt;
 
-  el.optionList.innerHTML = question.options.map((option, index) => `<button class="option${answer === index ? ' is-selected' : ''}" type="button" role="radio" aria-checked="${answer === index}" data-option="${index}"><span class="option__key" aria-hidden="true">${OPTION_KEYS[index]}</span><span class="option__text">${option.text}</span><span class="option__mark" aria-hidden="true">${answer === index ? '✓' : '○'}</span></button>`).join('');
+  el.optionList.innerHTML = question.options.map((option, index) => `<button class="option${answer === index ? ' is-selected' : ''}" type="button" role="radio" aria-checked="${answer === index}" data-option="${index}"><span class="option__key" aria-hidden="true">${OPTION_KEYS[index]}</span><span class="option__text">${optionClauses(option.text)}</span><span class="option__mark" aria-hidden="true">${answer === index ? '✓' : '○'}</span></button>`).join('');
   el.quizPrev.disabled = questionIndex === 0;
   el.quizNext.disabled = answer === null;
   el.quizNext.querySelector('span:first-child').textContent = questionIndex === QUESTION_COUNT - 1 ? '查看命盘' : '下一问';
