@@ -1,0 +1,14 @@
+{
+  "name": "问心入道 · 修仙宗门测试",
+  "short_name": "问心入道",
+  "description": "二十四次落子，八条问道之路。看看你的本命宗门与辅修之道。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#071c1d",
+  "theme_color": "#0a2928",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

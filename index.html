@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>问心入道 · 若入修仙界，你会拜入哪一宗？</title>
+  <meta name="description" content="24 个修仙世界的情景选择，照见你的本命宗门与辅修之道。八宗原创趣味测试，约 4 分钟，可保存结果卡。">
+  <meta name="theme-color" content="#0A2928">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="问心入道">
+  <meta property="og:title" content="若入修仙界，你会拜入哪一宗？｜问心入道">
+  <meta property="og:description" content="不是测灵根，是照见你的道心。24 个选择，看看你本命归哪一宗。">
+  <meta property="og:url" content="https://omt3505-del.github.io/wendao-sect-test/">
+  <meta property="og:image" content="https://omt3505-del.github.io/wendao-sect-test/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://omt3505-del.github.io/wendao-sect-test/">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body data-view="home">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <noscript><div class="noscript">问心盘需要启用 JavaScript 才会转动。请开启后刷新页面。</div></noscript>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#home" aria-label="问心入道 · 回到首页">
+      <span class="brand__seal" aria-hidden="true">问</span>
+      <span class="brand__words"><strong>问心入道</strong><small>THE EIGHTFOLD PATH</small></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <button class="nav-link" type="button" data-jump="atlas">八宗风物</button>
+      <button class="nav-link" type="button" data-jump="method">问心须知</button>
+      <a class="nav-cta" href="#quiz" data-start><span class="nav-cta__full">踏入山门</span><span class="nav-cta__short">问心</span><span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- ─────────────────────────── 山门首页 ─────────────────────────── -->
+    <section class="view view-home" id="home" data-view="home" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero__mist hero__mist--one" aria-hidden="true"></div>
+        <div class="hero__mist hero__mist--two" aria-hidden="true"></div>
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow eyebrow--gold"><span></span>问心入道 · 原创修仙宗门测试</p>
+            <h1 class="hero__title" id="home-title">此去山门，<br><em>你入哪一宗？</em></h1>
+            <p class="hero__lede">二十四次落子，八条问道之路。这里不问灵根高低，只看迷雾起时，你的心先往哪里去。</p>
+            <div class="hero__actions">
+              <a class="button button--cinnabar button--lg" href="#quiz" data-start><span class="cta-label">踏入山门 · 开始问心</span><span aria-hidden="true">→</span></a>
+              <button class="text-link text-link--gold" type="button" data-jump="atlas"><span>先看八宗风物</span><span aria-hidden="true">↓</span></button>
+            </div>
+            <p class="hero__resume" id="hero-resume" hidden></p>
+            <ul class="hero__meta" aria-label="测试信息">
+              <li><strong>24</strong><span>道情景题</span></li>
+              <li><strong>≈4</strong><span>分钟完成</span></li>
+              <li><strong>0</strong><span>答案离开本机</span></li>
+            </ul>
+          </div>
+
+          <div class="hero__figure" aria-label="八宗问心盘">
+            <div class="compass">
+              <div class="compass__halo" aria-hidden="true"></div>
+              <div class="compass__ring compass__ring--outer" aria-hidden="true"></div>
+              <div class="compass__ring compass__ring--middle" aria-hidden="true"></div>
+              <div class="compass__ring compass__ring--inner" aria-hidden="true"></div>
+              <span class="compass__star compass__star--one" aria-hidden="true">✦</span>
+              <span class="compass__star compass__star--two" aria-hidden="true">·</span>
+              <span class="compass__star compass__star--three" aria-hidden="true">✧</span>
+              <div class="compass__center" aria-hidden="true"><span>问</span><small>心</small></div>
+              <div class="compass__sects" id="hero-orbit"></div>
+            </div>
+            <p class="hero__figure-note"><span aria-hidden="true">☰</span> 点一枚宗印，先读它的道 <span aria-hidden="true">☷</span></p>
+          </div>
+        </div>
+        <svg class="hero__mountains" viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true">
+          <path class="mountain mountain--far" d="M0 230 C120 190 160 116 250 138 C340 160 388 214 470 188 C580 154 640 50 760 92 C850 124 900 206 1010 180 C1110 154 1170 78 1260 104 C1340 128 1380 170 1440 150 L1440 280 L0 280Z"/>
+          <path class="mountain mountain--mid" d="M0 254 C95 232 170 188 270 212 C360 234 408 174 500 158 C585 144 650 218 742 216 C838 214 912 148 1004 172 C1092 195 1156 242 1234 220 C1320 196 1380 212 1440 228 L1440 280 L0 280Z"/>
+          <path class="mountain mountain--near" d="M0 270 C160 232 250 258 380 248 C520 236 620 208 740 238 C870 270 980 226 1100 240 C1230 254 1340 232 1440 246 L1440 280 L0 280Z"/>
+        </svg>
+      </div>
+
+      <div class="verse-strip" aria-label="测试寄语">
+        <div class="verse-strip__track" id="verse-track"></div>
+      </div>
+
+      <section class="paper-section atlas" id="atlas" aria-labelledby="atlas-title">
+        <div class="container">
+          <div class="section-heading section-heading--split">
+            <div>
+              <p class="eyebrow"><span></span>八宗风物 · THE EIGHT SECTS</p>
+              <h2 id="atlas-title">八座山门，<em>八种活法。</em></h2>
+            </div>
+            <p class="section-heading__note">没有最强宗门，只有与你此刻道心相应的那一条路。点开任意一枚宗印，先读读看。</p>
+          </div>
+          <div class="atlas-grid" id="atlas-grid"></div>
+          <p class="atlas-foot"><span aria-hidden="true">※</span> 八宗均为本站原创虚构设定，不取自任何现有作品或现实宗派。</p>
+        </div>
+      </section>
+
+      <section class="method" id="method" aria-labelledby="method-title">
+        <div class="container method__grid">
+          <div class="method__intro">
+            <p class="eyebrow eyebrow--gold"><span></span>问心须知 · HOW IT WORKS</p>
+            <h2 id="method-title">不测天赋，<br><em>只问你如何选择。</em></h2>
+            <p>同样一道难题，有人先拔剑，有人先看局，有人先递一碗热汤。宗门不是命运替你盖下的章，而是你一次次选择后，渐渐走出的方向。</p>
+            <a class="button button--outline-light" href="#quiz" data-start><span class="cta-label">带着本心入山</span><span aria-hidden="true">→</span></a>
+          </div>
+          <ol class="method__steps">
+            <li>
+              <span class="method__no">壹</span>
+              <div><h3>凭第一反应选</h3><p>二十四道题分四卷：初入山门、秘境同行、问道于心、长夜破境。没有标准答案，也不必挑看起来更厉害的选项。</p></div>
+            </li>
+            <li>
+              <span class="method__no">贰</span>
+              <div><h3>每次选择，都有主与辅</h3><p>你的选择先指向一种道心，再悄悄带上另一种底色。八宗作为主修、辅修的可命中次数完全相同，不偏袒任何一门。</p></div>
+            </li>
+            <li>
+              <span class="method__no">叁</span>
+              <div><h3>带走一张自己的命盘</h3><p>答完即见本命宗门、辅修之道、八宗倾向图谱与三段修行解读，还能保存一张专属结果长图。</p></div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <div class="closing__moon" aria-hidden="true"></div>
+        <div class="container closing__inner">
+          <span class="closing__seal" aria-hidden="true">道</span>
+          <p class="eyebrow eyebrow--gold"><span></span>山门已开，只待来人</p>
+          <h2 id="closing-title">你不必成为哪一种人，<br><em>只需看见自己<br class="mobile-break">正走向哪里。</em></h2>
+          <a class="button button--cinnabar button--lg" href="#quiz" data-start><span class="cta-label">开始我的二十四问</span><span aria-hidden="true">→</span></a>
+          <p class="closing__note">原创修仙世界观趣味测试 · 仅供娱乐与自我观察</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- ─────────────────────────── 问心答题 ─────────────────────────── -->
+    <section class="view view-quiz" id="quiz" data-view="quiz" aria-labelledby="quiz-title" hidden>
+      <div class="quiz-aura quiz-aura--one" aria-hidden="true"></div>
+      <div class="quiz-aura quiz-aura--two" aria-hidden="true"></div>
+      <div class="container quiz-shell">
+        <div class="quiz-topline">
+          <a class="quiz-exit" href="#home"><span aria-hidden="true">←</span> 暂别山门</a>
+          <p><span id="quiz-chapter-no">卷一</span> · <span id="quiz-chapter-name">初入山门</span></p>
+          <p class="quiz-topline__count"><strong id="quiz-count">01</strong><span> / 24</span></p>
+        </div>
+        <div class="quiz-progress" id="quiz-progress" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0">
+          <span id="quiz-progress-fill"></span>
+        </div>
+
+        <div class="quiz-layout">
+          <aside class="quiz-aside" aria-label="问心四卷">
+            <p class="quiz-aside__label">问心四卷</p>
+            <ol id="chapter-list"></ol>
+            <p class="quiz-aside__note">答案只记在当前浏览器。<br>可随时回头修改，也可离开后再续。</p>
+          </aside>
+
+          <article class="quiz-card" id="quiz-card">
+            <header class="quiz-card__head">
+              <span class="quiz-card__watermark" id="question-watermark" aria-hidden="true">壹</span>
+              <p class="quiz-card__kicker"><span id="question-no">第一问</span><span aria-hidden="true"></span><span id="question-chapter-note">先看看，你下意识会走向哪里。</span></p>
+              <h1 class="quiz-card__prompt" id="quiz-title" tabindex="-1"></h1>
+            </header>
+            <div class="option-list" id="option-list" role="radiogroup" aria-labelledby="quiz-title"></div>
+            <footer class="quiz-card__foot">
+              <button class="quiz-prev" id="quiz-prev" type="button"><span aria-hidden="true">←</span> 上一问</button>
+              <p class="quiz-keyhint" aria-hidden="true"><kbd>1</kbd>–<kbd>4</kbd> 亦可作答</p>
+              <button class="quiz-next" id="quiz-next" type="button"><span>下一问</span><span aria-hidden="true">→</span></button>
+            </footer>
+            <p class="sr-only" id="quiz-announcer" aria-live="polite"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────── 问心结果 ─────────────────────────── -->
+    <section class="view view-result" id="result" data-view="result" aria-label="问心结果" hidden>
+      <div id="result-root"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="container site-footer__main">
+      <div class="site-footer__brand">
+        <a class="brand" href="#home" aria-label="问心入道 · 回到首页"><span class="brand__seal" aria-hidden="true">问</span><span class="brand__words"><strong>问心入道</strong><small>THE EIGHTFOLD PATH</small></span></a>
+        <p>一份写给修仙幻想爱好者的原创趣味测试。八宗、二十四问与所有解读均为虚构创作，不取自任何现有作品或现实宗派。</p>
+      </div>
+      <div class="site-footer__links">
+        <button type="button" data-jump="atlas">八宗风物</button>
+        <button type="button" data-jump="method">问心须知</button>
+        <a href="#quiz" data-start>开始问心</a>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <span>© 2026 问心入道</span>
+      <span>仅供娱乐与自我观察，不构成心理测评、命理判断或任何专业建议。</span>
+    </div>
+  </footer>
+
+  <dialog class="sect-dialog" id="sect-dialog" aria-labelledby="sect-dialog-title">
+    <div class="sect-dialog__sheet">
+      <button class="dialog-close" type="button" data-close-dialog="sect-dialog" aria-label="关闭宗门介绍">×</button>
+      <div id="sect-dialog-content"></div>
+    </div>
+  </dialog>
+
+  <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+    <div class="confirm-dialog__sheet">
+      <span class="confirm-dialog__mark" aria-hidden="true">重</span>
+      <h2 id="confirm-title">要清空这份答卷，重新问心吗？</h2>
+      <p>已有的二十四次选择会从本机清除，这一步无法撤回。</p>
+      <div class="confirm-dialog__actions">
+        <button class="button button--outline-dark" id="confirm-cancel" type="button">再想想</button>
+        <button class="button button--cinnabar" id="confirm-accept" type="button">清空并重测</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
