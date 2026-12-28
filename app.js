@@ -293,7 +293,7 @@ function chooseOption(index) {
       updateStartCopy();
       window.location.hash = 'result';
     }
-  }, reducedMotion() ? 30 : 440);
+  }, reducedMotion() ? 30 : 320);
 }
 
 function previousQuestion() {
