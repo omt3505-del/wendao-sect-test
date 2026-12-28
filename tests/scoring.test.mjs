@@ -17,6 +17,7 @@ import {
 test('八宗设定完整且标识唯一', () => {
   assert.equal(TYPES.length, 8);
   assert.equal(new Set(TYPES.map((type) => type.id)).size, 8);
+  assert.deepEqual(TYPES.map((type) => type.name), ['青云门', '蜀山派', '峨眉派', '合欢宗', '少林寺', '药王谷', '唐门', '鬼王宗']);
   for (const type of TYPES) {
     for (const field of ['name', 'glyph', 'school', 'title', 'motto', 'essence', 'talent', 'shadow', 'practice', 'quote']) {
       assert.ok(typeof type[field] === 'string' && type[field].length > 0, `${type.id}.${field}`);

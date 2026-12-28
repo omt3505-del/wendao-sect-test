@@ -124,12 +124,12 @@ function buildHome() {
   }).join('');
 
   el.atlasGrid.innerHTML = TYPES.map((type) => `<button class="atlas-card" type="button" data-preview="${type.id}" data-glyph="${type.glyph}" style="--accent:${type.color};--soft:${type.soft}" aria-label="翻开${type.name}的宗门小传">
-    <span class="atlas-card__top"><span class="atlas-card__seal" aria-hidden="true">${type.glyph}</span><span class="atlas-card__school">${type.school} · ${type.roman}</span></span>
+    <span class="atlas-card__top"><span class="atlas-card__seal" aria-hidden="true">${type.glyph}</span><span class="atlas-card__school">${type.school}<span class="atlas-card__roman"> · ${type.roman}</span></span></span>
     <h3>${type.name}</h3><p class="atlas-card__title">${type.title}</p><p class="atlas-card__motto">${type.motto}</p>
     <span class="atlas-card__more">翻开这页小传 <span aria-hidden="true">→</span></span>
   </button>`).join('');
 
-  const verses = ['山门不问出身，只问本心', '剑修 · 路若不明，便由我走出第一步', '丹修 · 世道太冷，便炼一炉春色', '阵修 · 局未成形，先看见第三条路', '符修 · 心意落笔，天地便有回声', '器修 · 差一分，也还是差', '灵修 · 真正的契约不是锁链', '心修 · 外头越吵，越要听清自己', '行修 · 办法总比困局多'];
+  const verses = ['山门不问出身，只问本心', '青云门 · 能力越大，越要记得为何拔剑', '蜀山派 · 剑在手中，路在脚下', '峨眉派 · 剑下犹留一寸春', '合欢宗 · 偏要在有情处成仙', '少林寺 · 不让七情六欲替我拿主意', '药王谷 · 最难修的是分寸', '唐门 · 不赌运气，只留后手', '鬼王宗 · 命运从不求人施舍'];
   const group = verses.map((verse) => `<span>${verse}</span><i>✦</i>`).join('');
   el.verseTrack.innerHTML = `<div class="verse-strip__group">${group}</div><div class="verse-strip__group" aria-hidden="true">${group}</div>`;
 

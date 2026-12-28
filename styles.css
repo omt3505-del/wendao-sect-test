@@ -150,6 +150,7 @@ img, svg { display: block; max-width: 100%; }
 .atlas-card__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px; }
 .atlas-card__seal { display: grid; place-items: center; width: 59px; height: 59px; color: var(--accent); background: var(--soft); border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent); border-radius: 50% 50% 47% 53% / 54% 48% 52% 46%; font: 700 30px/1 var(--serif); }
 .atlas-card__school { color: var(--accent); font: 700 11px/1 var(--latin); letter-spacing: .16em; }
+.atlas-card__roman { font-weight: 600; }
 .atlas-card h3 { margin: 0; font: 700 29px/1.2 var(--serif); letter-spacing: .03em; }
 .atlas-card__title { margin: 7px 0 0; color: var(--accent); font: 13px/1.5 var(--serif); letter-spacing: .05em; }
 .atlas-card__motto { margin: 17px 0 20px; color: #4e5e57; font: 14px/1.75 var(--serif); }
@@ -490,6 +491,7 @@ kbd { display: inline-grid; place-items: center; min-width: 21px; height: 21px; 
   .atlas-card__top { margin-bottom: 16px; }
   .atlas-card__seal { width: 48px; height: 48px; font-size: 25px; }
   .atlas-card__school { font-size: 9px; letter-spacing: .07em; }
+  .atlas-card__roman { display: none; }
   .atlas-card h3 { font-size: 23px; letter-spacing: .01em; }
   .atlas-card__title { font-size: 11.5px; }
   .atlas-card__motto { margin: 12px 0 17px; font-size: 12.5px; line-height: 1.7; }

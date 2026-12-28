@@ -188,7 +188,7 @@ export function createPosterBlob(result) {
 
       ctx.fillStyle = '#DFC38A';
       ctx.font = '26px "Songti SC", "STSong", "SimSun", serif';
-      spacedText(ctx, '问心入道 · 修仙宗门测试', 540, 108, 5);
+      spacedText(ctx, '问心入道 · 热门仙侠门派测试', 540, 108, 5);
 
       ctx.save();
       ctx.translate(540, 316);
@@ -296,7 +296,7 @@ export function createPosterBlob(result) {
 
       ctx.fillStyle = 'rgba(223,195,138,.78)';
       ctx.font = '21px "PingFang SC", "Microsoft YaHei", sans-serif';
-      ctx.fillText('原创修仙世界观趣味测试 · 仅供娱乐与自我观察', 540, 1382);
+      ctx.fillText('非官方仙侠门派趣味二创 · 仅供娱乐与自我观察', 540, 1382);
 
       canvas.toBlob((blob) => {
         if (blob) resolve(blob);
