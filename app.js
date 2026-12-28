@@ -32,6 +32,7 @@ const el = {
   main: document.getElementById('main-content'),
   header: document.getElementById('site-header'),
   heroResume: document.getElementById('hero-resume'),
+  heroResultLink: document.getElementById('hero-result-link'),
   heroOrbit: document.getElementById('hero-orbit'),
   verseTrack: document.getElementById('verse-track'),
   atlasGrid: document.getElementById('atlas-grid'),
@@ -138,9 +139,10 @@ function updateStartCopy() {
   const heroLabel = document.querySelector('.hero [data-start] .cta-label');
   if (heroLabel) {
     heroLabel.textContent = count === QUESTION_COUNT
-      ? '命盘已定 · 查看我的结果'
+      ? '重新测一次 · 重新问心'
       : count > 0 ? `继续问心 · 已答 ${count} / 24` : '踏入山门 · 开始问心';
   }
+  el.heroResultLink.hidden = count !== QUESTION_COUNT;
   if (count > 0 && count < QUESTION_COUNT) {
     el.heroResume.hidden = false;
     el.heroResume.textContent = `上次行至第 ${pad2(stored.current + 1)} 问，答案还替你留着。`;
@@ -156,8 +158,9 @@ function switchView(name) {
   document.body.dataset.view = name;
   el.views.forEach((view) => { view.hidden = view.dataset.view !== name; });
   if (name === 'home') document.title = DEFAULT_TITLE;
-  document.querySelector('.nav-cta__full').textContent = name === 'result' ? (sharedAnswers ? '我也要测' : '重新测试') : '踏入山门';
-  document.querySelector('.nav-cta__short').textContent = name === 'result' ? (sharedAnswers ? '我也测' : '重测') : '问心';
+  const homeComplete = name === 'home' && isCompleteAnswers(stored.answers);
+  document.querySelector('.nav-cta__full').textContent = name === 'result' ? (sharedAnswers ? '我也要测' : '重新测试') : homeComplete ? '重新测试' : '踏入山门';
+  document.querySelector('.nav-cta__short').textContent = name === 'result' ? (sharedAnswers ? '我也测' : '重测') : homeComplete ? '重测' : '问心';
 }
 
 function renderRoute({ preserveScroll = false } = {}) {
@@ -481,6 +484,10 @@ function startOrResume(event) {
     return;
   }
   const complete = isCompleteAnswers(stored.answers);
+  if (complete && currentView === 'home') {
+    restartQuiz();
+    return;
+  }
   window.location.hash = complete ? 'result' : 'quiz';
 }
 
@@ -504,6 +511,13 @@ document.addEventListener('click', (event) => {
 
   const start = target.closest('[data-start]');
   if (start) { startOrResume(event); return; }
+
+  const viewResult = target.closest('[data-view-result]');
+  if (viewResult) {
+    closeDialogs();
+    window.location.hash = 'result';
+    return;
+  }
 
   const preview = target.closest('[data-preview]');
   if (preview) { openSectDialog(preview.dataset.preview); return; }
