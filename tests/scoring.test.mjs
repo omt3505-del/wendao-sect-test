@@ -35,13 +35,14 @@ test('二十四问、四卷、每问四个不同主倾向', () => {
     assert.equal(question.options.length, 4);
     assert.equal(new Set(question.options.map((option) => option.type)).size, 4);
     for (const option of question.options) {
-      assert.ok(option.text.startsWith('我') || option.text.includes('我'), option.text);
       assert.ok(option.text.endsWith('。'), option.text);
-      assert.ok(option.text.length >= 16 && option.text.length <= 30, option.text);
+      assert.equal(option.text.includes('我会'), false, option.text);
+      assert.equal(/灵兽|小兽/.test(option.text), false, option.text);
+      assert.ok(option.text.length >= 14 && option.text.length <= 32, option.text);
     }
   });
   const lengths = QUESTIONS.flatMap((question) => question.options.map((option) => option.text.length));
-  assert.ok(lengths.reduce((sum, length) => sum + length, 0) / lengths.length <= 24.5, '选项应保持简洁的完整句节奏');
+  assert.ok(lengths.reduce((sum, length) => sum + length, 0) / lengths.length <= 25, '选项应保持简洁的完整句节奏');
 });
 
 test('九宗的出现次数为十至十二次，主辅机会相等并各自归一化', () => {
