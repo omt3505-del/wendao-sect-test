@@ -53,9 +53,6 @@ const el = {
   quizAnnouncer: document.getElementById('quiz-announcer'),
   sectDialog: document.getElementById('sect-dialog'),
   sectContent: document.getElementById('sect-dialog-content'),
-  confirmDialog: document.getElementById('confirm-dialog'),
-  confirmCancel: document.getElementById('confirm-cancel'),
-  confirmAccept: document.getElementById('confirm-accept'),
   toast: document.getElementById('toast'),
 };
 
@@ -159,6 +156,8 @@ function switchView(name) {
   document.body.dataset.view = name;
   el.views.forEach((view) => { view.hidden = view.dataset.view !== name; });
   if (name === 'home') document.title = DEFAULT_TITLE;
+  document.querySelector('.nav-cta__full').textContent = name === 'result' ? (sharedAnswers ? '我也要测' : '重新测试') : '踏入山门';
+  document.querySelector('.nav-cta__short').textContent = name === 'result' ? (sharedAnswers ? '我也测' : '重测') : '问心';
 }
 
 function renderRoute({ preserveScroll = false } = {}) {
@@ -226,7 +225,6 @@ function openSectDialog(typeId) {
 
 function closeDialogs() {
   if (el.sectDialog.open) el.sectDialog.close();
-  if (el.confirmDialog.open) el.confirmDialog.close();
 }
 
 /* ───────────────────────── 二十四问 ───────────────────────── */
@@ -393,7 +391,7 @@ function renderResult(result, isShared) {
         <div class="result-actions">
           <button class="button button--cinnabar" id="save-poster" type="button" data-result-action="poster"><span class="action-label">保存命盘图</span><span aria-hidden="true">↓</span></button>
           <button class="button button--outline-dark" type="button" data-result-action="copy"><span class="action-label">复制结果链接</span><span aria-hidden="true">↗</span></button>
-          <button class="text-link" type="button" data-result-action="redo"><span>${isShared ? '测测我的道心' : '重新问心'}</span><span aria-hidden="true">↻</span></button>
+          <button class="button button--outline-dark" type="button" data-result-action="redo"><span class="action-label">${isShared ? '我也要测一次' : '重新测一次'}</span><span aria-hidden="true">↻</span></button>
           <p class="result-actions__note">命盘图在你的浏览器内生成 · 分享链接只包含 24 个选项的编码，不含身份信息</p>
         </div>
       </div>
@@ -450,19 +448,17 @@ async function copyResultLink() {
 }
 
 function startOwnFromShared() {
+  if (isCompleteAnswers(stored.answers)) {
+    restartQuiz();
+    return;
+  }
   const base = clearSharedQuery();
-  const complete = isCompleteAnswers(stored.answers);
-  window.history.replaceState(null, '', `${base}${complete ? '#result' : '#quiz'}`);
+  window.history.replaceState(null, '', `${base}#quiz`);
   renderRoute();
 }
 
-function askRedo() {
-  if (!el.confirmDialog.open) el.confirmDialog.showModal();
-  window.requestAnimationFrame(() => el.confirmCancel.focus());
-}
-
-function confirmRedo() {
-  el.confirmDialog.close();
+function restartQuiz() {
+  closeDialogs();
   stored = { answers: createEmptyAnswers(), current: 0 };
   saveState();
   updateStartCopy();
@@ -476,6 +472,10 @@ function confirmRedo() {
 function startOrResume(event) {
   if (event) event.preventDefault();
   closeDialogs();
+  if (currentView === 'result' && !sharedAnswers) {
+    restartQuiz();
+    return;
+  }
   if (sharedAnswers) {
     startOwnFromShared();
     return;
@@ -526,26 +526,18 @@ document.addEventListener('click', (event) => {
   if (action) {
     if (action.dataset.resultAction === 'poster') savePoster(action);
     if (action.dataset.resultAction === 'copy') copyResultLink();
-    if (action.dataset.resultAction === 'redo') {
-      if (sharedAnswers) startOwnFromShared();
-      else askRedo();
-    }
+    if (action.dataset.resultAction === 'redo') restartQuiz();
   }
 });
 
 el.quizPrev.addEventListener('click', previousQuestion);
 el.quizNext.addEventListener('click', nextQuestion);
-el.confirmCancel.addEventListener('click', () => el.confirmDialog.close());
-el.confirmAccept.addEventListener('click', confirmRedo);
-
-[el.sectDialog, el.confirmDialog].forEach((dialog) => {
-  dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
-  });
+el.sectDialog.addEventListener('click', (event) => {
+  if (event.target === el.sectDialog) el.sectDialog.close();
 });
 
 document.addEventListener('keydown', (event) => {
-  if (currentView !== 'quiz' || el.sectDialog.open || el.confirmDialog.open || event.metaKey || event.ctrlKey || event.altKey) return;
+  if (currentView !== 'quiz' || el.sectDialog.open || event.metaKey || event.ctrlKey || event.altKey) return;
   const numberIndex = NUMBER_KEYS.indexOf(event.key);
   if (numberIndex !== -1) { event.preventDefault(); chooseOption(numberIndex); return; }
   if (event.key === 'ArrowLeft') { event.preventDefault(); previousQuestion(); return; }

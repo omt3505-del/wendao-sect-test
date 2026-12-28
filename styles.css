@@ -362,9 +362,9 @@ kbd { display: inline-grid; place-items: center; min-width: 21px; height: 21px; 
 .site-footer__links button, .site-footer__links a { padding: 6px 0; color: rgba(241,230,207,.61); background: transparent; border: 0; font-size: 13px; text-decoration: none; cursor: pointer; }
 .site-footer__links button:hover, .site-footer__links a:hover { color: var(--gold-light); }
 .site-footer__bottom { display: flex; justify-content: space-between; gap: 30px; padding-top: 20px; padding-bottom: 23px; color: rgba(236,223,196,.34); border-top: 1px solid rgba(222,191,128,.09); font-size: 11px; letter-spacing: .03em; }
-.sect-dialog, .confirm-dialog { width: min(calc(100% - 28px), 610px); max-height: min(88vh, 760px); padding: 0; overflow: auto; color: var(--ink); background: transparent; border: 0; }
-.sect-dialog::backdrop, .confirm-dialog::backdrop { background: rgba(3, 18, 19, .83); backdrop-filter: blur(8px); }
-.sect-dialog__sheet, .confirm-dialog__sheet { position: relative; padding: clamp(30px, 6vw, 49px); background: var(--paper-light); border-radius: 6px 30px 6px 30px; box-shadow: 0 30px 90px rgba(0,0,0,.4); }
+.sect-dialog { width: min(calc(100% - 28px), 610px); max-height: min(88vh, 760px); padding: 0; overflow: auto; color: var(--ink); background: transparent; border: 0; }
+.sect-dialog::backdrop { background: rgba(3, 18, 19, .83); backdrop-filter: blur(8px); }
+.sect-dialog__sheet { position: relative; padding: clamp(30px, 6vw, 49px); background: var(--paper-light); border-radius: 6px 30px 6px 30px; box-shadow: 0 30px 90px rgba(0,0,0,.4); }
 .dialog-close { position: absolute; top: 16px; right: 17px; z-index: 2; display: grid; place-items: center; width: 36px; height: 36px; color: var(--ink); background: rgba(20,55,52,.06); border: 0; border-radius: 50%; font: 300 24px/1 var(--sans); cursor: pointer; }
 .dialog-close:hover { background: rgba(180,72,52,.12); color: var(--red); }
 .sect-preview__top { display: flex; align-items: center; gap: 18px; }
@@ -381,11 +381,6 @@ kbd { display: inline-grid; place-items: center; min-width: 21px; height: 21px; 
 .sect-preview__keys { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .sect-preview__keys span { padding: 6px 11px; color: var(--accent); background: var(--soft); border-radius: 2px; font-size: 12px; }
 .sect-preview__cta { width: 100%; margin-top: 27px; }
-.confirm-dialog { width: min(calc(100% - 28px), 470px); text-align: center; }
-.confirm-dialog__mark { display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 19px; color: #fff1d7; background: var(--red); border-radius: 4px; font: 700 29px/1 var(--serif); outline: 1px solid rgba(180,72,52,.4); outline-offset: 4px; }
-.confirm-dialog h2 { margin: 0; font: 700 25px/1.5 var(--serif); }
-.confirm-dialog p { margin: 13px 0 27px; color: var(--muted); font-size: 14px; }
-.confirm-dialog__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
 .toast { position: fixed; bottom: max(24px, env(safe-area-inset-bottom)); left: 50%; z-index: 500; max-width: calc(100% - 30px); padding: 11px 19px; color: #fff2db; background: rgba(7, 31, 31, .94); border: 1px solid rgba(218,191,133,.35); border-radius: 3px; box-shadow: 0 14px 35px rgba(0,0,0,.28); font-size: 13px; letter-spacing: .03em; opacity: 0; pointer-events: none; transform: translate(-50%, 15px); transition: opacity .25s ease, transform .25s ease; }
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 .noscript { position: fixed; inset: 0 0 auto; z-index: 1000; padding: 14px; color: #fff; background: var(--red-deep); text-align: center; }
@@ -566,11 +561,10 @@ kbd { display: inline-grid; place-items: center; min-width: 21px; height: 21px; 
   .site-footer__main { padding-top: 43px; padding-bottom: 35px; }
   .site-footer__links { flex-wrap: wrap; gap: 15px 28px; }
   .site-footer__bottom { flex-direction: column; gap: 7px; line-height: 1.7; }
-  .sect-dialog__sheet, .confirm-dialog__sheet { padding: 34px 24px 25px; border-radius: 5px 23px 5px 23px; }
+  .sect-dialog__sheet { padding: 34px 24px 25px; border-radius: 5px 23px 5px 23px; }
   .sect-preview h2 { font-size: 29px; }
   .sect-preview__essence { font-size: 15px; }
   .sect-preview__meta { grid-template-columns: 1fr; }
-  .confirm-dialog__actions { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 360px) {
